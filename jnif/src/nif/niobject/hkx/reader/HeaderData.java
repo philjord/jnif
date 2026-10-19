@@ -36,4 +36,10 @@ public class HeaderData {
 	 * ? = big endian
 	 */
 	public byte endian;
+	
+	//TODO: I need the filename in here somehow to help debug
+	@Override
+	public String toString() {
+		return "HKX Header: " + versionName;
+	}
 }
