@@ -8,8 +8,8 @@ import nif.compound.BSSPLuminanceParams;
 import nif.compound.NifColor3;
 import nif.compound.NifColor4;
 import nif.compound.NifTexCoord;
-import nif.enums.SkyrimShaderPropertyFlags1;
-import nif.enums.SkyrimShaderPropertyFlags2;
+import nif.enums.ShaderFlags1;
+import nif.enums.ShaderFlags2;
 import nif.enums.TexClampMode;
 
 public class BSEffectShaderProperty extends BSShaderProperty
@@ -59,9 +59,9 @@ public class BSEffectShaderProperty extends BSShaderProperty
 	</niobject>
 
 	 */
-	public SkyrimShaderPropertyFlags1 ShaderFlags1;
+	public ShaderFlags1 ShaderFlags1;
 
-	public SkyrimShaderPropertyFlags2 ShaderFlags2;
+	public ShaderFlags2 ShaderFlags2;
 
 	public int NumSF1;
 
@@ -131,8 +131,8 @@ public class BSEffectShaderProperty extends BSShaderProperty
 
 		if (nifVer.NI_BS_LTE_FO4() || nifVer.BS_FO4()) {
 			// note these are FO4 flags as well if ver=fO4
-			ShaderFlags1 = new SkyrimShaderPropertyFlags1(stream);
-			ShaderFlags2 = new SkyrimShaderPropertyFlags2(stream);
+			ShaderFlags1 = new ShaderFlags1(stream);
+			ShaderFlags2 = new ShaderFlags2(stream);
 		}
 		
         //<field name="Num SF1" type="uint" vercond="#BS_GTE_132#" />

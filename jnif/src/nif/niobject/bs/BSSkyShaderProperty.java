@@ -6,8 +6,8 @@ import nif.ByteConvert;
 import nif.NifVer;
 import nif.compound.NifTexCoord;
 import nif.enums.SkyObjectType;
-import nif.enums.SkyrimShaderPropertyFlags1;
-import nif.enums.SkyrimShaderPropertyFlags2;
+import nif.enums.ShaderFlags1;
+import nif.enums.ShaderFlags2;
 import nif.niobject.NiProperty;
 
 public class BSSkyShaderProperty extends NiProperty
@@ -25,9 +25,9 @@ public class BSSkyShaderProperty extends NiProperty
 	    </niobject>
 	 */
 
-	public SkyrimShaderPropertyFlags1 ShaderFlags1;
+	public ShaderFlags1 ShaderFlags1;
 
-	public SkyrimShaderPropertyFlags2 ShaderFlags2;
+	public ShaderFlags2 ShaderFlags2;
 
 	public NifTexCoord UVOffSet;
 
@@ -41,9 +41,9 @@ public class BSSkyShaderProperty extends NiProperty
 	{
 		boolean success = super.readFromStream(stream, nifVer);
 
-		ShaderFlags1 = new SkyrimShaderPropertyFlags1(stream);
+		ShaderFlags1 = new ShaderFlags1(stream);
 
-		ShaderFlags2 = new SkyrimShaderPropertyFlags2(stream);
+		ShaderFlags2 = new ShaderFlags2(stream);
 
 		UVOffSet = new NifTexCoord(stream);
 

@@ -72,16 +72,9 @@ public class BSMaterialDataBGEM extends BSMaterial
 
 	 */
 
-	public String BaseTexture;
-	public String GrayscaleToPaletteTexture;
-	public String CubeMapTexture;
-	public String NormalTexture;
-	public String EnvironmentMaskTexture;
-	public String SpecularTexture;
-	public String LightingTexture;
-	public String GlowTexture;
-	public byte EnvironmentMapping;
-	public float EnvironmentMappingMaskScale;
+	public String[] textureList;
+	
+	//https://github.com/fo76utils/nifskope/blob/develop/src/io/material.h#L215
 	public byte bBloodEnabled;
 	public byte bEffectLightingEnabled;
 	public byte bFalloffEnabled;
@@ -89,22 +82,25 @@ public class BSMaterialDataBGEM extends BSMaterial
 	public byte bGrayscaleToPaletteAlpha;
 	public byte bSoftEnabled;
 	public NifColor3 cBaseColor;
-	public float fBaseColorScale;
-	public float fFalloffStartAngle;
+	public float fBaseColorScale =1.0f;
+	public float fFalloffStartAngle=1.0f;
 	public float fFalloffStopAngle;
-	public float fFalloffStartOpacity;
+	public float fFalloffStartOpacity=1.0f;
 	public float fFalloffStopOpacity;
-	public float fLightingInfluence;
+	public float fLightingInfluence=1.0f;
 	public int iEnvmapMinLOD;
-	public float fSoftDepth;
+	public float fSoftDepth = 100.0f;
 
-	public NifColor3 EmittanceColor;
-	public float AdaptativeEmissive_ExposureOffset;
-	public float AdaptativeEmissive_FinalExposureMin;
-	public float AdaptativeEmissive_FinalExposureMax;
-	public byte Glowmap;
-	public byte EffectPbrSpecular;
-
+	public byte  bEffectPbrSpecular = 0;
+	// version >= 21
+	public byte  bGlassEnabled = 0;
+	NifColor3 cGlassFresnelColor;
+	public float fGlassRefractionScaleBase = 0.0f;
+	public float fGlassBlurScaleBase = 0.0f;
+	// version >= 22
+	public float fGlassBlurScaleFactor = 0.0f;
+		
+	
 
 	@Override
 	public void readFile(ByteBuffer stream) throws IOException
@@ -112,21 +108,28 @@ public class BSMaterialDataBGEM extends BSMaterial
 		//MUST have read off first 4 bytes by now!!
 		super.readFile(stream);
 		
-		BaseTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-		GrayscaleToPaletteTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-		CubeMapTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-		NormalTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-		EnvironmentMaskTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
+		int numTex = ( Version >= 10 ) ? ( Version <= 20 ? 8 : 10 ) : 5;
+		textureList = new String[numTex];
+		for ( int i = 0; i < numTex; i++ ) {
+			String str  = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
 
-		if (Version >= 10) {
-			SpecularTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-			LightingTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-			GlowTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
+			textureList[i] = str;
 		}
 
 		if (Version >= 10) {
-			EnvironmentMapping = ByteConvert.readByte(stream);
-			EnvironmentMappingMaskScale = ByteConvert.readFloat(stream);
+			if (Version > 20) {
+				bGlassEnabled = ByteConvert.readByte(stream);
+				if (bGlassEnabled != 0) {
+					cGlassFresnelColor = new NifColor3(stream);
+					// FIXME: the order of these may be incorrect
+					fGlassRefractionScaleBase = ByteConvert.readFloat(stream);
+					fGlassBlurScaleBase = ByteConvert.readFloat(stream);
+					if (Version > 21)
+						fGlassBlurScaleFactor = ByteConvert.readFloat(stream);
+				}
+			}
+			bEnvironmentMapping = ByteConvert.readByte(stream);
+			fEnvironmentMappingMaskScale = ByteConvert.readFloat(stream);
 		}
 		
 
@@ -145,24 +148,23 @@ public class BSMaterialDataBGEM extends BSMaterial
 		fLightingInfluence = ByteConvert.readFloat(stream);
 		iEnvmapMinLOD = ByteConvert.readUnsignedByte(stream);
 		fSoftDepth = ByteConvert.readFloat(stream);
-		
-		
+				
 		if (Version >= 11) {
-			EmittanceColor = new NifColor3(stream);
-		}
+			cEmittanceColor = new NifColor3(stream);		 
 
-		if (Version >= 15) {
-			AdaptativeEmissive_ExposureOffset = ByteConvert.readFloat(stream);
-			AdaptativeEmissive_FinalExposureMin = ByteConvert.readFloat(stream);
-			AdaptativeEmissive_FinalExposureMax = ByteConvert.readFloat(stream);
+			if (Version >= 15) {
+				fAdaptativeEmissive_ExposureOffset = ByteConvert.readFloat(stream);
+				fAdaptativeEmissive_FinalExposureMin = ByteConvert.readFloat(stream);
+				fAdaptativeEmissive_FinalExposureMax = ByteConvert.readFloat(stream);
+			 	
+				if (Version >= 16) {
+					bGlowmap = ByteConvert.readByte(stream);
+				}
+		
+				if (Version >= 20) {
+					bEffectPbrSpecular = ByteConvert.readByte(stream);
+				}
+			}
 		}
-
-		if (Version >= 16) {
-			Glowmap = ByteConvert.readByte(stream);
-		}
-
-		if (Version >= 20) {
-			EffectPbrSpecular = ByteConvert.readByte(stream);
-		}
-	}
+	}		
 }

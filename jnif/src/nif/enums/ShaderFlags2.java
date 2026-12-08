@@ -5,7 +5,7 @@ import java.nio.ByteBuffer;
 
 import nif.ByteConvert;
 
-public class SkyrimShaderPropertyFlags2
+public class ShaderFlags2
 {
 	/**
 	 <bitflags name="SkyrimShaderPropertyFlags2" storage="uint">
@@ -76,12 +76,12 @@ public class SkyrimShaderPropertyFlags2
 
 	public int flags; // uint
 
-	public SkyrimShaderPropertyFlags2(ByteBuffer stream) throws IOException
+	public ShaderFlags2(ByteBuffer stream) throws IOException
 	{
 		flags = ByteConvert.readInt(stream);
 	}
 
-	public static boolean isBitSet(SkyrimShaderPropertyFlags2 flags, int bitToMask)
+	public static boolean isBitSet(ShaderFlags2 flags, int bitToMask)
 	{
 		return flags != null && (flags.flags & (0x1 << bitToMask)) != 0;
 	}

@@ -5,8 +5,8 @@ import java.nio.ByteBuffer;
 import nif.ByteConvert;
 import nif.NifVer;
 import nif.compound.NifTexCoord;
-import nif.enums.SkyrimShaderPropertyFlags1;
-import nif.enums.SkyrimShaderPropertyFlags2;
+import nif.enums.ShaderFlags1;
+import nif.enums.ShaderFlags2;
 import nif.enums.WaterShaderPropertyFlags;
 import nif.niobject.NiProperty;
 
@@ -27,9 +27,9 @@ public class BSWaterShaderProperty extends NiProperty
     </niobject>
 	 */
 
-	public SkyrimShaderPropertyFlags1 ShaderFlags1;
+	public ShaderFlags1 ShaderFlags1;
 
-	public SkyrimShaderPropertyFlags2 ShaderFlags2;
+	public ShaderFlags2 ShaderFlags2;
 	public int NumSF1;
 	public int NumSF2;
 	public int[] SF1;
@@ -53,9 +53,9 @@ public class BSWaterShaderProperty extends NiProperty
 		
 		if(!nifVer.BS_GTE_132()) {
 			//<field name="Shader Flags 1" type="SkyrimShaderPropertyFlags1" default="0x80000008" vercond="!#BS_GTE_132#" />
-			ShaderFlags1 = new SkyrimShaderPropertyFlags1(stream);
+			ShaderFlags1 = new ShaderFlags1(stream);
 			//<field name="Shader Flags 2" type="SkyrimShaderPropertyFlags2" default="0x21" vercond="!#BS_GTE_132#" />
-			ShaderFlags2 = new SkyrimShaderPropertyFlags2(stream);
+			ShaderFlags2 = new ShaderFlags2(stream);
 		}
 		
 		//<field name="Num SF1" type="uint" vercond="#BS_GTE_132#" />

@@ -14,8 +14,8 @@ import nif.compound.NifTexCoord;
 import nif.compound.NifVector3;
 import nif.compound.NifVector4;
 import nif.enums.BSShaderType155;
-import nif.enums.SkyrimShaderPropertyFlags1;
-import nif.enums.SkyrimShaderPropertyFlags2;
+import nif.enums.ShaderFlags1;
+import nif.enums.ShaderFlags2;
 import nif.enums.TexClampMode;
 
 public class BSLightingShaderProperty extends BSShaderProperty {
@@ -90,8 +90,8 @@ public class BSLightingShaderProperty extends BSShaderProperty {
 	 * 
 	 */
 
-	public SkyrimShaderPropertyFlags1	ShaderFlags1;
-	public SkyrimShaderPropertyFlags2	ShaderFlags2;
+	public ShaderFlags1	ShaderFlags1;
+	public ShaderFlags2	ShaderFlags2;
 	public NifTexCoord					UVOffSet;
 	public NifTexCoord					UVScale;
 	public NifRef						TextureSet;
@@ -181,15 +181,15 @@ public class BSLightingShaderProperty extends BSShaderProperty {
 		//<field name="Shader Flags 1" suffix="SK" type="SkyrimShaderPropertyFlags1" vercond="#NI_BS_LT_FO4#" default="0x82400301">Skyrim Shader Flags for setting render/shader options.</field>
 		//<field name="Shader Flags 2" suffix="SK" type="SkyrimShaderPropertyFlags2" vercond="#NI_BS_LT_FO4#" default="0x8021">Skyrim Shader Flags for setting render/shader options.</field>
 		if (nifVer.NI_BS_LT_FO4()) {
-			ShaderFlags1 = new SkyrimShaderPropertyFlags1(stream);
-			ShaderFlags2 = new SkyrimShaderPropertyFlags2(stream);
+			ShaderFlags1 = new ShaderFlags1(stream);
+			ShaderFlags2 = new ShaderFlags2(stream);
 		}
 		//<field name="Shader Flags 1" suffix="FO4" type="Fallout4ShaderPropertyFlags1" vercond="#BS_FO4#" default="0x80400201">Fallout 4 Shader Flags. Mostly overridden if "Name" is a path to a BGSM/BGEM file.</field>
 		//<field name="Shader Flags 2" suffix="FO4" type="Fallout4ShaderPropertyFlags2" vercond="#BS_FO4#" default="1">Fallout 4 Shader Flags. Mostly overridden if "Name" is a path to a BGSM/BGEM file.</field>
 		if (nifVer.BS_FO4()) {
 			//TODO: need to create FO4 flags
-			ShaderFlags1 = new SkyrimShaderPropertyFlags1(stream);
-			ShaderFlags2 = new SkyrimShaderPropertyFlags2(stream);
+			ShaderFlags1 = new ShaderFlags1(stream);
+			ShaderFlags2 = new ShaderFlags2(stream);
 		}
 
 		//<field name="Shader Type" type="BSShaderType155" vercond="#BS_GTE_F76#" />

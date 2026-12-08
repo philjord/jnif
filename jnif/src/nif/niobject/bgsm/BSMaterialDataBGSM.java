@@ -65,62 +65,18 @@ public class BSMaterialDataBGSM extends BSMaterial
         <field name="Is Modified" type="bool" />
     </struct>
     
-    
- <bitflags name="Fallout76MaterialPropertyFlags2" storage="uint" versions="#F76#">
-        Fallout 76 Shader Material Property Flags
-        <option bit="0" name="Enable_Editor_Alpha_Ref" />
-        <option bit="1" name="Translucency" />
-        <option bit="2" name="Translucency_Thick_Object" />
-        <option bit="3" name="Translucency_Mix_Albedo_With_SS_Color" />
-        <option bit="4" name="Specular" />
-        <option bit="5" name="PBR" />
-        <option bit="6" name="Custom_Porosity" />
-        <option bit="7" name="Anisotropic_Lighting" />
-        <option bit="8" name="Emit_Enabled" />
-        <option bit="9" name="Model_Space_Normals" />
-        <option bit="10" name="External_Emittance" />
-        <option bit="11" name="Use_Adaptive_Emissive" />
-        <option bit="12" name="Receive_Shadows" />
-        <option bit="13" name="Hide_Secret" />
-        <option bit="14" name="Cast_Shadows" />
-        <option bit="15" name="Dissolve_Fade" />
-        <option bit="16" name="Assume_Shadowmask" />
-        <option bit="17" name="Glow_Map" />
-        <option bit="18" name="Hair" />
-        <option bit="19" name="Tree" />
-        <option bit="20" name="FaceGen" />
-        <option bit="21" name="Skin_Tint" />
-        <option bit="22" name="Tessellate" />
-        <option bit="23" name="Skew_Specular_Alpha" />
-        <option bit="24" name="Terrain" />
-        <option bit="25" name="Rim_Lighting" />
-        <option bit="26" name="Subsurface_Lighting" />
-        <option bit="27" name="Back_Lighting" />
-        <option bit="28" name="Window_Environment_Mapping" />
-        <option bit="29" name="Eye_Environment_Mapping" />
-    </bitflags>
+     
 	 */
-	public String DiffuseTexture;
-	public String NormalTexture;
-	public String SmoothSpecTexture;
-	public String GreyscaleTexture;
-	public String GlowTexture;
-	public String WrinklesTexture;
-	public String SpecularTexture;
-	public String LightingTexture;
-	public String FlowTexture;
-	public String DistanceFieldAlphaTexture;
-	public String EnvmapTexture;
-	public String InnerLayerTexture;
-	public String DisplacementTexture;
+	public String[] textureList;
 	
+	//https://github.com/fo76utils/nifskope/blob/develop/src/io/material.h#L134
 	public byte bEnableEditorAlphaRef;
 	public byte bRimLighting;
 	public float fRimPower;
 	public float fBacklightPower;
 	public byte bSubsurfaceLighting;
 	public float fSubsurfaceLightingRolloff;
-	public byte bSpecularEnabled;
+	public byte bSpecularEnabled = 1;
 	public NifColor3 cSpecularColor;
 	public float fSpecularMult;
 	public float fSmoothness;
@@ -134,17 +90,15 @@ public class BSMaterialDataBGSM extends BSMaterial
 	public String sRootMaterialPath;
 	public byte bAnisoLighting;
 	public byte bEmitEnabled;
-	public NifColor3 cEmittanceColor;
 	public float fEmittanceMult;
 	public byte bModelSpaceNormals;
 	public byte bExternalEmittance;
 	public byte bBackLighting;
-	public byte bReceiveShadows;
+	public byte bReceiveShadows = 1;
 	public byte bHideSecret;
-	public byte bCastShadows;
+	public byte bCastShadows = 1;
 	public byte bDissolveFade;
 	public byte bAssumeShadowmask;
-	public byte bGlowmap;
 	public byte bEnvironmentMappingWindow;
 	public byte bEnvironmentMappingEye;
 	public byte bHair;
@@ -160,70 +114,52 @@ public class BSMaterialDataBGSM extends BSMaterial
 	public float fTessellationFadeDistance;
 	public float fGrayscaleToPaletteScale;
 	public byte bSkewSpecularAlpha;
-
-	public byte Translucency;
-	public byte TranslucencyThickObject;
-	public byte TranslucencyMixAlbedoWithSubsurfaceColor;
-	public NifColor3 TranslucencySubsurfaceColor;
-	public float TranslucencyTransmissiveScale;
-	public float TranslucencyTurbulence;
-	public byte PBR;
-	public byte CustomPorosity;
-	public float PorosityValue;
-	public float LumEmittance;
-	public byte UseAdaptativeEmissive;
-	public float AdaptativeEmissive_ExposureOffset;
-	public float AdaptativeEmissive_FinalExposureMin;
-	public float AdaptativeEmissive_FinalExposureMax;
-	public byte Terrain;
-	public int UnkInt1;
-	public float TerrainThresholdFalloff;
-	public float TerrainTilingDistance;
-	public float TerrainRotationAngle;
+	public byte bPBR = 0;
+	
+	public byte bTranslucency;
+	public byte bTranslucencyThickObject;
+	public byte bTranslucencyMixAlbedoWithSubsurfaceCol;
+	public NifColor3 cTranslucencySubsurfaceColor;
+	public float fTranslucencyTransmissiveScale;
+	public float fTranslucencyTurbulence;
+	
+	public byte bCustomPorosity;
+	public float fPorosityValue;
+	
+	public byte bUseAdaptativeEmissive;
+	
+	public byte bTerrain;
+	public float fTerrainThresholdFalloff;
+	public float fTerrainTilingDistance;
+	public float fTerrainRotationAngle;
 
 	@Override
 	public void readFile(ByteBuffer stream) throws IOException
 	{
 		//MUST have read off first 4 bytes by now!!
-		super.readFile(stream);
+		super.readFile(stream);		
+		
+		int numTex = (Version >= 17) ? 10 : 9;
+		textureList = new String[numTex];
+		for ( int i = 0; i < numTex; i++ ) {
+			String str  = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
 
-		DiffuseTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-		NormalTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-		SmoothSpecTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-		GreyscaleTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-
-		if (Version > 2) {
-			GlowTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-			WrinklesTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-			SpecularTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-			LightingTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-			FlowTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-
-			if (Version >= 17) {
-				DistanceFieldAlphaTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-			}
-		} else {
-			EnvmapTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-			GlowTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-			InnerLayerTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-			WrinklesTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
-			DisplacementTexture = ByteConvert.readSizedString(stream).replace("/", "\\").trim();
+			textureList[i] = str;
 		}
 
 		bEnableEditorAlphaRef = ByteConvert.readByte(stream);
 		
 		if (Version >= 8) {
-			Translucency = ByteConvert.readByte(stream);
-			TranslucencyThickObject = ByteConvert.readByte(stream);
-			TranslucencyMixAlbedoWithSubsurfaceColor = ByteConvert.readByte(stream);
-			TranslucencySubsurfaceColor = new NifColor3(stream);
-			TranslucencyTransmissiveScale = ByteConvert.readFloat(stream);
-			TranslucencyTurbulence = ByteConvert.readFloat(stream);
+			bTranslucency = ByteConvert.readByte(stream);
+			bTranslucencyThickObject = ByteConvert.readByte(stream);
+			bTranslucencyMixAlbedoWithSubsurfaceCol = ByteConvert.readByte(stream);
+			cTranslucencySubsurfaceColor = new NifColor3(stream);
+			fTranslucencyTransmissiveScale = ByteConvert.readFloat(stream);
+			fTranslucencyTurbulence = ByteConvert.readFloat(stream);
 		} else {
 			bRimLighting = ByteConvert.readByte(stream);
 			fRimPower = ByteConvert.readFloat(stream);
 			fBacklightPower = ByteConvert.readFloat(stream);
-
 			bSubsurfaceLighting = ByteConvert.readByte(stream);
 			fSubsurfaceLightingRolloff = ByteConvert.readFloat(stream);
 		}
@@ -244,14 +180,14 @@ public class BSMaterialDataBGSM extends BSMaterial
 		fWetnessControl_Metalness = ByteConvert.readFloat(stream);
 
 		if (Version > 2) {
-			PBR = ByteConvert.readByte(stream);
-
-			if (Version >= 9) {
-				CustomPorosity = ByteConvert.readByte(stream);
-				PorosityValue = ByteConvert.readFloat(stream);
-			}
+			bPBR = ByteConvert.readByte(stream);
 		}
 		
+		if (Version >= 9) {
+			bCustomPorosity = ByteConvert.readByte(stream);
+			fPorosityValue = ByteConvert.readFloat(stream);
+		}
+				
 		
 		sRootMaterialPath = ByteConvert.readSizedString(stream);
 
@@ -265,14 +201,14 @@ public class BSMaterialDataBGSM extends BSMaterial
 		bModelSpaceNormals = ByteConvert.readByte(stream);
 		bExternalEmittance = ByteConvert.readByte(stream);
 		if (Version >= 12) {
-			LumEmittance = ByteConvert.readFloat(stream);
+			fLumEmittance = ByteConvert.readFloat(stream);
 		}
 
 		if (Version >= 13) {
-			UseAdaptativeEmissive = ByteConvert.readByte(stream);
-			AdaptativeEmissive_ExposureOffset = ByteConvert.readFloat(stream);
-			AdaptativeEmissive_FinalExposureMin = ByteConvert.readFloat(stream);
-			AdaptativeEmissive_FinalExposureMax = ByteConvert.readFloat(stream);
+			bUseAdaptativeEmissive = ByteConvert.readByte(stream);
+			fAdaptativeEmissive_ExposureOffset = ByteConvert.readFloat(stream);
+			fAdaptativeEmissive_FinalExposureMin = ByteConvert.readFloat(stream);
+			fAdaptativeEmissive_FinalExposureMax = ByteConvert.readFloat(stream);
 		}
 
 		if (Version < 8) {
@@ -282,9 +218,9 @@ public class BSMaterialDataBGSM extends BSMaterial
 		bReceiveShadows = ByteConvert.readByte(stream);
 		bHideSecret = ByteConvert.readByte(stream);
 		bCastShadows = ByteConvert.readByte(stream);
-		bDissolveFade = ByteConvert.readByte(stream);
-		bAssumeShadowmask = ByteConvert.readByte(stream);
 		
+		bDissolveFade = ByteConvert.readByte(stream);
+		bAssumeShadowmask = ByteConvert.readByte(stream);		
 		bGlowmap = ByteConvert.readByte(stream);
 		
 		if (Version < 7) {
@@ -309,22 +245,19 @@ public class BSMaterialDataBGSM extends BSMaterial
 		}
 		
 		fGrayscaleToPaletteScale = ByteConvert.readFloat(stream);
-		
-		if (Version >= 1) {
-			bSkewSpecularAlpha = ByteConvert.readByte(stream);
-		}
-		
+		bSkewSpecularAlpha = ByteConvert.readByte(stream);
+				
 		if (Version >= 3) {
-			Terrain = ByteConvert.readByte(stream);
+			bTerrain = ByteConvert.readByte(stream);
 
-			if (Terrain != 0) {
+			if (bTerrain != 0) {
 				if (Version == 3) {
-					UnkInt1 = ByteConvert.readInt(stream);
+					int UnkInt1 = ByteConvert.readInt(stream);
 				}
 
-				TerrainThresholdFalloff = ByteConvert.readFloat(stream);
-				TerrainTilingDistance = ByteConvert.readFloat(stream);
-				TerrainRotationAngle = ByteConvert.readFloat(stream);
+				fTerrainThresholdFalloff = ByteConvert.readFloat(stream);
+				fTerrainTilingDistance = ByteConvert.readFloat(stream);
+				fTerrainRotationAngle = ByteConvert.readFloat(stream);
 			}
 		}
 	}

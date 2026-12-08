@@ -38,7 +38,7 @@ public enum BSLightingShaderType implements BSShaderTypeI
 	ST_EnvironmentMap (1), //">Enables EnvMap Mask(TS6), EnvMap Scale</option>
 	ST_GlowShader (2), //">Enables Glow(TS3)</option>
 	ST_Heightmap (3), //">Enables Height(TS4)</option>
-	ST_FaceTint (4), //">Enables SubSurface(TS3), Detail(TS4), Tint(TS7)</option>
+	ST_Facegen (4), //">Enables SubSurface(TS3), Detail(TS4), Tint(TS7)</option>
 	ST_SkinTint (5), //">Enables Skin Tint Color</option>
 	ST_HairTint (6), //">Enables Hair Tint Color</option>
 	ST_ParallaxOccMaterial (7), //">Enables Height(TS4), Max Passes, Scale.  Unused?</option>
@@ -77,6 +77,49 @@ public enum BSLightingShaderType implements BSShaderTypeI
 		System.out.println("Bad BSLightingShaderType " + t);
 		return null;
 	}
+	
+	
+	
+	public static class  BSShaderCRC32 { 
+		public long	
+		// Lighting + Effect
+		// SF1
+		ZBUFFER_TEST = 1740048692L,
+		SKINNED = 3744563888L,
+		ENVMAP = 2893749418L,
+		VERTEX_ALPHA = 2333069810L,
+		GRAYSCALE_TO_PALETTE_COLOR = 442246519L,
+		DECAL = 3849131744L,
+		DYNAMIC_DECAL = 1576614759L,
+		HAIRTINT = 1264105798L,
+		SKIN_TINT = 1483897208L,
+		EMIT_ENABLED = 2262553490L,
+		REFRACTION = 1957349758L,
+		REFRACTION_FALLOFF = 902349195L,
+		RGB_FALLOFF = 3448946507L,
+		EXTERNAL_EMITTANCE = 2150459555L,
+		// SF2
+		ZBUFFER_WRITE = 3166356979L,
+		GLOWMAP = 2399422528L,
+		TWO_SIDED = 759557230L,
+		VERTEXCOLORS = 348504749L,
+		NOFADE = 2994043788L,
+		LOD_OBJECTS = 2896726515L,
+		// Lighting only
+		PBR = 731263983L,
+		FACE = 314919375L,
+		CAST_SHADOWS = 1563274220L,
+		MODELSPACENORMALS = 2548465567L,
+		TRANSFORM_CHANGED = 3196772338L,
+		INVERTED_FADE_PATTERN = 3030867718L,
+		// Effect only
+		EFFECT_LIGHTING = 3473438218L,
+		FALLOFF = 3980660124L,
+		SOFT_EFFECT = 3503164976L,
+		GRAYSCALE_TO_PALETTE_ALPHA = 2901038324L,
+		WEAPON_BLOOD = 2078326675L,
+		NO_EXPOSURE = 3707406987L;
+	};
 
 	 
 }

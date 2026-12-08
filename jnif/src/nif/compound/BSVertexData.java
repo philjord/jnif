@@ -4,7 +4,7 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 
 import nif.ByteConvert;
-import nif.niobject.bs.BSTriShape.VertexFormat;
+import nif.niobject.bs.BSTriShape.BSVertexDesc;
 import nif.tools.FP16;
 /**
 
@@ -48,11 +48,8 @@ import nif.tools.FP16;
  */
 public class BSVertexData
 {
-	
-
-	
-	
-	public VertexFormat vertexFormat;
+		
+	public BSVertexDesc vertexFormat;
 
 	public NifVector3 vertex;
 	public float bitangentX;
@@ -73,13 +70,13 @@ public class BSVertexData
 	public int[] BoneIndices = new int[4];
 
 	
-
-	public BSVertexData(VertexFormat vertexFormat, ByteBuffer stream) throws IOException
+ 
+	public BSVertexData(BSVertexDesc vertexFormat, ByteBuffer stream) throws IOException
 	{
 		this.vertexFormat = vertexFormat;
-		if (vertexFormat.isSet(VertexFormat.VF_Vertex))
+		if (vertexFormat.isVertexAttributeSet(BSVertexDesc.VF_Vertex))
 		{
-			if (vertexFormat.isSet(VertexFormat.VF_Full_Precision))
+			if (vertexFormat.isVertexAttributeSet(BSVertexDesc.VF_Full_Precision))
 			{
 				vertex = new NifVector3(stream);
 				bitangentX = ByteConvert.readFloat(stream);
@@ -91,28 +88,28 @@ public class BSVertexData
 			}
 		}
 
-		if (vertexFormat.isSet(VertexFormat.VF_UVs))
+		if (vertexFormat.isVertexAttributeSet(BSVertexDesc.VF_UVs))
 		{
 			texCoord = new BSHalfFloatTexCoord2(stream);
 		}
 
-		if (vertexFormat.isSet(VertexFormat.VF_Normals))
+		if (vertexFormat.isVertexAttributeSet(BSVertexDesc.VF_Normals))
 		{
 			normal = new BSByteVector3(stream);
 			bitangentY = ((ByteConvert.readUnsignedByte(stream) / 255.0f) * 2.0f - 1.0f);
-			if (vertexFormat.isSet(VertexFormat.VF_Tangents))
+			if (vertexFormat.isVertexAttributeSet(BSVertexDesc.VF_Tangents))
 			{
 				tangent = new BSByteVector3(stream);
 				bitangentZ = ((ByteConvert.readUnsignedByte(stream) / 255.0f) * 2.0f - 1.0f);
 			}
 		}
 
-		if (vertexFormat.isSet(VertexFormat.VF_Vertex_Colors))
+		if (vertexFormat.isVertexAttributeSet(BSVertexDesc.VF_Vertex_Colors))
 		{
 			color = new BSByteColor4(stream);
 		}
 
-		if (vertexFormat.isSet(VertexFormat.VF_Skinned))
+		if (vertexFormat.isVertexAttributeSet(BSVertexDesc.VF_Skinned))
 		{
 			BoneWeights = new float[4];
 			for (int b = 0; b < 4; b++)
@@ -122,13 +119,14 @@ public class BSVertexData
 				BoneIndices[b] = ByteConvert.readUnsignedByte(stream);
 		}
 
-		if (vertexFormat.isSet(VertexFormat.VF_Male_Eyes))
+		if (vertexFormat.isVertexAttributeSet(BSVertexDesc.VF_Eye_Data))
 		{
 			//<add name="Unknown Int 2" type="uint" cond="(ARG &amp; 4096) != 0" />
 			ByteConvert.readInt(stream);
 		}
 	}
 
+	@Override
 	public String toString()
 	{
 		return "[BSVertexData] vertex " + vertex + " : texCoord " + texCoord;

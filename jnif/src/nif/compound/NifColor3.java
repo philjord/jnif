@@ -28,6 +28,20 @@ public class NifColor3
 		b = ByteConvert.readFloat(stream);
 	}
 
+	public NifColor3(float r, float g, float b) {
+		this.r = r;
+		this.g = g;
+		this.b = b;
+	}
+
+	public void read(ByteBuffer stream) throws IOException
+	{
+		r = ByteConvert.readFloat(stream);
+		g = ByteConvert.readFloat(stream);
+		b = ByteConvert.readFloat(stream);
+	}
+	
+	@Override
 	public boolean equals(Object o)
 	{
 		if (this == o)
@@ -41,6 +55,7 @@ public class NifColor3
 		return false;
 	}
 
+	@Override
 	public String toString()
 	{
 		return "[NPColor3]" + r + " " + g + " " + b;
