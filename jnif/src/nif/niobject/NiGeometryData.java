@@ -18,7 +18,7 @@ public abstract class NiGeometryData extends NiObject
 {
 	public static boolean LOAD_OPTIMIZED = true;
 	public static boolean LOAD_MEGA_OPTIMIZED = true;
-	public static final float ES_TO_METERS_SCALE = 0.0254f / 2f;//0.02f;
+	
 
 	/**
 	 	
@@ -203,9 +203,9 @@ public abstract class NiGeometryData extends NiObject
 				{
 					verticesOptBuf = createFB(numVertices * 3);
 					for (int i = 0; i < numVertices; i++) {
-						verticesOptBuf.put(i * 3 + 0, ByteConvert.readFloat(stream) * ES_TO_METERS_SCALE);
-						verticesOptBuf.put(i * 3 + 2, -ByteConvert.readFloat(stream) * ES_TO_METERS_SCALE);
-						verticesOptBuf.put(i * 3 + 1, ByteConvert.readFloat(stream) * ES_TO_METERS_SCALE);
+						verticesOptBuf.put(i * 3 + 0, ByteConvert.readFloat(stream) * ByteConvert.ES_TO_METERS_SCALE);
+						verticesOptBuf.put(i * 3 + 2, -ByteConvert.readFloat(stream) * ByteConvert.ES_TO_METERS_SCALE);
+						verticesOptBuf.put(i * 3 + 1, ByteConvert.readFloat(stream) * ByteConvert.ES_TO_METERS_SCALE);
 					}
 				}
 			} else {
@@ -295,11 +295,11 @@ public abstract class NiGeometryData extends NiObject
 		radius = ByteConvert.readFloat(stream);
 		
 		if (LOAD_OPTIMIZED) {
-			center.x = center.x * ES_TO_METERS_SCALE;
+			center.x = center.x * ByteConvert.ES_TO_METERS_SCALE;
 			float y = center.y;
-			center.y = center.z * ES_TO_METERS_SCALE;
-			center.z = -y * ES_TO_METERS_SCALE;
-			radius *= ES_TO_METERS_SCALE;
+			center.y = center.z * ByteConvert.ES_TO_METERS_SCALE;
+			center.z = -y * ByteConvert.ES_TO_METERS_SCALE;
+			radius *= ByteConvert.ES_TO_METERS_SCALE;
 		}
 
 		//<field name="Has Vertex Colors" type="bool">

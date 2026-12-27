@@ -43,22 +43,7 @@ import nif.tools.FP16;
 public class BSTriShape extends NiTriBasedGeom {
 	public static boolean		LOAD_OPTIMIZED		= true;
 	public static boolean		LOAD_MEGA_OPTIMIZED	= false;
-	
-	//FIXME: set the conversion correct and see what breaks
-	//https://github.com/fo76utils/nifskope/blob/develop/src/glview.h#L139
-	// Starfield: 1 unit = 1 meter
-	// older games: 64 units = 1 yard = 0.9144 m
-	// the truth finally after all these long years is ES_TO_METERS_SCALE	= 0.9144f / 64f;
-	// = 0.0142875 (note 6 feet = 2 yards = 128 units = 1.8288m = normal person)
-	
-	// Fallout modular dungeon sections are 2.56 meters (are they? possible 256 unit or 3.25m or 4 yards)
-	// 128 units is 1.625m so a very short human
-	// NOTE TES x,y,z goes to j3d x,z,-y
-	// TES units are in fact definitively one half inch per unit!
-	// NOTE!!! this constant is referred to by ConvertFromNif
-	public static final float	ES_TO_METERS_SCALE	= 0.0127f;	//1 unit = 1/2 inch = 12.7mm
-
-
+ 
 	public BSVertexDesc VertexDesc;
 	
 	public int					numTriangles;
@@ -162,9 +147,9 @@ public class BSTriShape extends NiTriBasedGeom {
 						if (VertexDesc.isVertexAttributeSet(BSVertexDesc.VF_Vertex)) {
 							interleavedBuffer.position(i * interleavedStride);
 							if (VertexDesc.isVertexAttributeSet(BSVertexDesc.VF_Full_Precision)) {
-								short x = FP16.toHalf(ByteConvert.readFloat(stream) * ES_TO_METERS_SCALE);
-								short z = (short)-FP16.toHalf(ByteConvert.readFloat(stream) * ES_TO_METERS_SCALE);
-								short y = FP16.toHalf(ByteConvert.readFloat(stream) * ES_TO_METERS_SCALE);
+								short x = FP16.toHalf(ByteConvert.readFloat(stream) * ByteConvert.ES_TO_METERS_SCALE);
+								short z = (short)-FP16.toHalf(ByteConvert.readFloat(stream) * ByteConvert.ES_TO_METERS_SCALE);
+								short y = FP16.toHalf(ByteConvert.readFloat(stream) * ByteConvert.ES_TO_METERS_SCALE);
 
 								interleavedBuffer.putShort(x);
 								interleavedBuffer.putShort(y);
@@ -178,10 +163,10 @@ public class BSTriShape extends NiTriBasedGeom {
 									ByteConvert.readFloat(stream);//discard
 								}
 							} else {
-								short x = FP16.toHalf(FP16.toFloat(ByteConvert.readShort(stream)) * ES_TO_METERS_SCALE);
+								short x = FP16.toHalf(FP16.toFloat(ByteConvert.readShort(stream)) * ByteConvert.ES_TO_METERS_SCALE);
 								short z = FP16
-										.toHalf(-FP16.toFloat(ByteConvert.readShort(stream)) * ES_TO_METERS_SCALE);
-								short y = FP16.toHalf(FP16.toFloat(ByteConvert.readShort(stream)) * ES_TO_METERS_SCALE);
+										.toHalf(-FP16.toFloat(ByteConvert.readShort(stream)) * ByteConvert.ES_TO_METERS_SCALE);
+								short y = FP16.toHalf(FP16.toFloat(ByteConvert.readShort(stream)) * ByteConvert.ES_TO_METERS_SCALE);
 
 								interleavedBuffer.putShort(x);
 								interleavedBuffer.putShort(y);
@@ -278,9 +263,9 @@ public class BSTriShape extends NiTriBasedGeom {
 					for (int i = 0; i < numVertices; i++) {
 						if (VertexDesc.isVertexAttributeSet(BSVertexDesc.VF_Vertex)) {
 							if (VertexDesc.isVertexAttributeSet(BSVertexDesc.VF_Full_Precision)) {
-								verticesOptBuf.put(i * 3 + 0, ByteConvert.readFloat(stream) * ES_TO_METERS_SCALE);
-								verticesOptBuf.put(i * 3 + 2, -ByteConvert.readFloat(stream) * ES_TO_METERS_SCALE);
-								verticesOptBuf.put(i * 3 + 1, ByteConvert.readFloat(stream) * ES_TO_METERS_SCALE);
+								verticesOptBuf.put(i * 3 + 0, ByteConvert.readFloat(stream) * ByteConvert.ES_TO_METERS_SCALE);
+								verticesOptBuf.put(i * 3 + 2, -ByteConvert.readFloat(stream) * ByteConvert.ES_TO_METERS_SCALE);
+								verticesOptBuf.put(i * 3 + 1, ByteConvert.readFloat(stream) * ByteConvert.ES_TO_METERS_SCALE);
 								if (VertexDesc.isVertexAttributeSet(BSVertexDesc.VF_Normals)) {
 									binormalsOptBuf.put(i * 3 + 0, ByteConvert.readFloat(stream));
 								} else {
@@ -288,11 +273,11 @@ public class BSTriShape extends NiTriBasedGeom {
 								}
 							} else {
 								verticesOptBuf.put(i * 3 + 0,
-										FP16.toFloat(ByteConvert.readShort(stream)) * ES_TO_METERS_SCALE);
+										FP16.toFloat(ByteConvert.readShort(stream)) * ByteConvert.ES_TO_METERS_SCALE);
 								verticesOptBuf.put(i * 3 + 2,
-										-FP16.toFloat(ByteConvert.readShort(stream)) * ES_TO_METERS_SCALE);
+										-FP16.toFloat(ByteConvert.readShort(stream)) * ByteConvert.ES_TO_METERS_SCALE);
 								verticesOptBuf.put(i * 3 + 1,
-										FP16.toFloat(ByteConvert.readShort(stream)) * ES_TO_METERS_SCALE);
+										FP16.toFloat(ByteConvert.readShort(stream)) * ByteConvert.ES_TO_METERS_SCALE);
 								if (VertexDesc.isVertexAttributeSet(BSVertexDesc.VF_Normals)) {
 									binormalsOptBuf.put(i * 3 + 0, FP16.toFloat(ByteConvert.readShort(stream)));
 								} else {

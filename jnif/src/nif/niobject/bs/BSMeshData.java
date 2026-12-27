@@ -190,9 +190,9 @@ public class BSMeshData {
 			verticesOptBuf = BSTriShape.createFB(NumVerts * 3);
 
 			for (int i = 0; i < NumVerts; i++) {						
-				verticesOptBuf.put(i * 3 + 0, ByteConvert.readShort(stream)  * Scale * BSTriShape.ES_TO_METERS_SCALE);
-				verticesOptBuf.put(i * 3 + 2, -ByteConvert.readShort(stream) * Scale * BSTriShape.ES_TO_METERS_SCALE);
-				verticesOptBuf.put(i * 3 + 1, ByteConvert.readShort(stream)  * Scale * BSTriShape.ES_TO_METERS_SCALE);
+				verticesOptBuf.put(i * 3 + 0, ByteConvert.readShort(stream)  * Scale * ByteConvert.ES_TO_METERS_SCALE);
+				verticesOptBuf.put(i * 3 + 2, -ByteConvert.readShort(stream) * Scale * ByteConvert.ES_TO_METERS_SCALE);
+				verticesOptBuf.put(i * 3 + 1, ByteConvert.readShort(stream)  * Scale * ByteConvert.ES_TO_METERS_SCALE);
 			}
 
 			NumUVs = ByteConvert.readInt(stream);
